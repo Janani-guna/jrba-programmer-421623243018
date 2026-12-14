@@ -37,3 +37,8 @@ def test_add_line_starts_new_list_without_lines_argument():
     second = billing.add_line("Parcel VPS1002", 90)
     assert len(first) == 1
     assert len(second) == 1
+
+
+def test_invoice_total_includes_every_line():
+    result = billing.invoice_total([{"amount": 3000}, {"amount": 2500}])
+    assert result == {"subtotal": 5500, "discount": 275, "gst": 940, "total": 6165}

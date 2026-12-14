@@ -21,3 +21,7 @@ def test_round_up_kg_rounds_up():
 
 def test_chargeable_weight_uses_higher_weight():
     assert billing.chargeable_weight(2, 40, 30, 20) == 5
+
+
+def test_parse_amount_removes_currency_and_commas():
+    assert billing.parse_amount("Rs 1,250") == 1250

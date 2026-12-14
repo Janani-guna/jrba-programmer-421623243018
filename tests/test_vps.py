@@ -30,3 +30,10 @@ def test_parse_amount_removes_currency_and_commas():
 def test_discount_slabs_include_boundary_amounts():
     assert billing.discount_percent(5000) == 5
     assert billing.discount_percent(20000) == 10
+
+
+def test_add_line_starts_new_list_without_lines_argument():
+    first = billing.add_line("Parcel VPS1001", 100)
+    second = billing.add_line("Parcel VPS1002", 90)
+    assert len(first) == 1
+    assert len(second) == 1

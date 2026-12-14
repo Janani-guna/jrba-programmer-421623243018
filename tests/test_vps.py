@@ -17,3 +17,7 @@ def test_standard_parcel_charge():
 
 def test_round_up_kg_rounds_up():
     assert billing.round_up_kg(2.3) == 3
+
+
+def test_chargeable_weight_uses_higher_weight():
+    assert billing.chargeable_weight(2, 40, 30, 20) == 5

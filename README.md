@@ -1,8 +1,27 @@
 # JRBA Software Programmer
 
-This project implements parcel algorithms, parcel models, a CSV command-line tool, and billing utilities for Vaigai Parcel Service.
+This Python project implements algorithms, parcel classes, a CSV command-line tool, and monthly billing utilities for Vaigai Parcel Service.
 
-## Commands
+## Requirements
+
+- Python 3.10 or newer
+- pytest
+
+## Installation
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install pytest
+```
+
+## Run Tests
+
+```powershell
+python -m pytest -v
+```
+
+## CLI Commands
 
 | Command | What it does | Exit codes |
 |---|---|---|

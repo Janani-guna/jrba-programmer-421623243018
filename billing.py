@@ -1,9 +1,9 @@
 # billing.py - Vaigai Parcel Service monthly billing (written by the previous programmer)
 import math
 
-GST_PERCENT = 18
-VOLUMETRIC_DIVISOR = 5000
-DISCOUNT_SLABS = [(20000, 10), (5000, 5)]
+GST_PERCENT = 18               # GST is 18% of the amount after discount, rounded down
+VOLUMETRIC_DIVISOR = 5000      # volumetric weight (kg) = length x width x height (cm) / 5000
+DISCOUNT_SLABS = [(20000, 10), (5000, 5)]   # (monthly amount from, discount %)
 
 
 def round_up_kg(weight_kg):

@@ -83,11 +83,7 @@ def main(argv=None):
         print("Valid bookings: " + str(len(hub)))
         print("Rejected rows: " + str(len(rejected)))
         print("Total charge: Rs " + str(hub.total_revenue()))
-        print(
-            "By service: express={express}, fragile={fragile}, standard={standard}".format(
-                **counts
-            )
-        )
+        print("By service: express={express}, fragile={fragile}, standard={standard}".format(**counts))
         return 0
 
     if args.command == "export":
@@ -96,7 +92,6 @@ def main(argv=None):
         except FileNotFoundError:
             print("Error: file not found: " + args.bookings, file=sys.stderr)
             return 1
-
         folder = os.path.dirname(args.output)
         if folder:
             os.makedirs(folder, exist_ok=True)
@@ -116,7 +111,6 @@ def main(argv=None):
     except FileNotFoundError:
         print("Error: file not found: " + args.roads, file=sys.stderr)
         return 1
-
     graph = build_graph(rows)
     try:
         distance, towns = shortest_route(graph, args.from_town, args.to_town)

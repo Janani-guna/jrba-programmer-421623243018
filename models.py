@@ -35,11 +35,9 @@ class Parcel:
         return max(math.ceil(self.weight_kg), 1)
 
     def charge(self):
-        """Return the charge for this parcel."""
         raise NotImplementedError
 
     def advance(self):
-        """Move the parcel to the next delivery status."""
         next_status = {
             "BOOKED": "IN_TRANSIT",
             "IN_TRANSIT": "OUT_FOR_DELIVERY",
@@ -51,14 +49,12 @@ class Parcel:
         self.history.append(self.status)
 
     def mark_returned(self):
-        """Mark an in-transit parcel as returned."""
         if self.status not in ("IN_TRANSIT", "OUT_FOR_DELIVERY"):
             raise InvalidStatusError("Cannot return parcel from " + self.status)
         self.status = "RETURNED"
         self.history.append(self.status)
 
     def to_dict(self):
-        """Return a JSON-compatible parcel dictionary."""
         return {
             "parcel_id": self.parcel_id,
             "sender": self.sender,
@@ -70,11 +66,8 @@ class Parcel:
 
     def __repr__(self):
         return "{}('{}', '{}', {} kg, {})".format(
-            type(self).__name__,
-            self.parcel_id,
-            self.destination,
-            self.weight_kg,
-            self.status,
+            type(self).__name__, self.parcel_id, self.destination,
+            self.weight_kg, self.status
         )
 
 
@@ -130,11 +123,7 @@ class Hub:
         return self._parcels.get(parcel_id)
 
     def parcels_for(self, destination):
-        return [
-            parcel
-            for parcel in self._parcels.values()
-            if parcel.destination == destination
-        ]
+        return [p for p in self._parcels.values() if p.destination == destination]
 
     def count_by_status(self):
         counts = {}
@@ -143,11 +132,7 @@ class Hub:
         return counts
 
     def total_revenue(self):
-        return sum(
-            parcel.charge()
-            for parcel in self._parcels.values()
-            if parcel.status != "RETURNED"
-        )
+        return sum(p.charge() for p in self._parcels.values() if p.status != "RETURNED")
 
     def __len__(self):
         return len(self._parcels)

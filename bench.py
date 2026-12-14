@@ -28,11 +28,9 @@ def main():
             target in set_items
         set_seconds = time.perf_counter() - start
 
-        print(
-            "{} {:.6f} {:.6f} {:.6f}".format(
-                n, linear_seconds, binary_seconds, set_seconds
-            )
-        )
+        print("{} {:.6f} {:.6f} {:.6f}".format(
+            n, linear_seconds, binary_seconds, set_seconds
+        ))
 
 
 if __name__ == "__main__":

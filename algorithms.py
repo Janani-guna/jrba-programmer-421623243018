@@ -28,20 +28,20 @@ def merge_sort(items, key=None):
     middle = len(items) // 2
     left = merge_sort(items[:middle], key)
     right = merge_sort(items[middle:], key)
-    merged = []
+    result = []
     left_index = 0
     right_index = 0
 
     while left_index < len(left) and right_index < len(right):
         if key(left[left_index]) <= key(right[right_index]):
-            merged.append(left[left_index])
+            result.append(left[left_index])
             left_index += 1
         else:
-            merged.append(right[right_index])
+            result.append(right[right_index])
             right_index += 1
-    merged.extend(left[left_index:])
-    merged.extend(right[right_index:])
-    return merged
+    result.extend(left[left_index:])
+    result.extend(right[right_index:])
+    return result
 
 
 def find_duplicates(ids):
@@ -53,7 +53,7 @@ def find_duplicates(ids):
 
 
 def top_k_heaviest(parcels, k):
-    """Return up to k parcel ids, ordered by weight descending and id ascending."""
+    """Return the ids of the k heaviest parcels."""
     if k <= 0:
         return []
     ordered = sorted(parcels, key=lambda parcel: (-parcel[1], parcel[0]))
@@ -89,11 +89,11 @@ def shortest_route(graph, start, end):
         if town == end:
             break
         for neighbour, km in graph[town].items():
-            new_distance = distance + km
-            if new_distance < distances.get(neighbour, float("inf")):
-                distances[neighbour] = new_distance
+            candidate = distance + km
+            if candidate < distances.get(neighbour, float("inf")):
+                distances[neighbour] = candidate
                 previous[neighbour] = town
-                heapq.heappush(queue, (new_distance, neighbour))
+                heapq.heappush(queue, (candidate, neighbour))
 
     if end not in distances:
         return None, []
